@@ -69,7 +69,7 @@ def parse_articles(text: str) -> list[dict]:
     """
     articles = []
 
-    # Split on form-feed (\x0c) — each "page" in the PDF.
+    # Split on form-feed (\x0c), each "page" in the PDF.
     # Articles always start on a new page, but one article can span many pages.
     pages = text.split('\x0c')
 
@@ -125,7 +125,7 @@ def parse_articles(text: str) -> list[dict]:
                 }
                 continue
 
-        # Not a new article start — append this page's text to the current article
+        # Not a new article start, append this page's text to the current article
         if current is not None:
             page_body = page
 
@@ -168,7 +168,7 @@ def normalize_body(raw: str) -> tuple[str, list[int]]:
     """
     # Replace every newline that immediately follows a sentence-ender with ¶
     text = PARA_BREAK_RE.sub(r'\1¶', raw)
-    # All remaining newlines are soft wraps → space
+    # All remaining newlines are soft wraps -> space
     text = SOFT_WRAP_RE.sub(' ', text)
     # Collapse runs of spaces
     text = re.sub(r'  +', ' ', text)
